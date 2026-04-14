@@ -1,0 +1,44 @@
+{
+    "name": "mclang-generator",
+    "displayName": "MCLang Generator",
+    "description": "A minimal VS Code extension",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "main": "./dist/extension.js",
+    "activationEvents": [
+        "onCommand:minecraft-language-key-generator.generateKeys"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "minecraft-language-key-generator.generateKeys",
+                "title": "QCS: Generate Lang File",
+                "icon": "$(edit)"
+            }
+        ],
+        "menus": {
+            "editor/title": [
+                {
+                    "command": "minecraft-language-key-generator.generateKeys",
+                    "when": "resourceExtname == .lang",
+                    "group": "navigation"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/node": "^18.19.130",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.0.0"
+    }
+}
